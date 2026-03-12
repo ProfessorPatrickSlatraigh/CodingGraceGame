@@ -440,6 +440,91 @@ def green_magic_room(player_info_arg):
         print("The magician waves his hand and you are whisked away...\n")
         return "flee"
 
+def treasure_room(player_info_arg):
+    """A hidden treasure chamber."""
+
+    print("\n=== TREASURE ROOM ===")
+    print("You enter a room filled with glittering treasure!")
+
+    player_info_arg["location"] = "Treasure Room"
+
+    player_info_arg["health"] += 10
+
+    item = "Gold Coin"
+
+    if item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(item)
+        print("You found a Gold Coin!")
+
+    player_info_arg["choices"].append("Treasure Room")
+
+    show_player_info(player_info_arg)
+
+    action = input("[take treasure | flee] > ").strip().lower()
+
+    if "take" in action:
+        print("You collect some treasure and feel lucky.")
+        return player_info_arg
+
+    elif "flee" in action:
+        return "flee"
+
+    return player_info_arg
+
+def puzzle_room(player_info_arg):
+    """A room with a logic puzzle."""
+
+    print("\n=== PUZZLE ROOM ===")
+    print("A stone tablet asks you a question.")
+    print("What number comes next in this pattern?")
+    print("2, 4, 8, 16, ?")
+
+    player_info_arg["location"] = "Puzzle Room"
+
+    player_info_arg["choices"].append("Puzzle Room")
+
+    show_player_info(player_info_arg)
+
+    answer = input("Your answer > ").strip()
+
+    if answer == "32":
+        print("Correct! The door opens.")
+        player_info_arg["health"] += 5
+        return player_info_arg
+
+    elif "flee" in answer:
+        return "flee"
+
+    else:
+        you_died("The puzzle trap activates!")
+
+def trap_room(player_info_arg):
+    """A dangerous trap room."""
+
+    print("\n=== TRAP ROOM ===")
+    print("You step into a room and hear a CLICK!")
+
+    player_info_arg["location"] = "Trap Room"
+
+    player_info_arg["health"] -= 15
+
+    player_info_arg["choices"].append("Trap Room")
+
+    show_player_info(player_info_arg)
+
+    action = input("[roll | flee] > ").strip().lower()
+
+    if action == "roll":
+        print("You dodge the arrows and escape!")
+        return player_info_arg
+
+    elif "flee" in action:
+        return "flee"
+
+    else:
+        you_died("Arrows hit you from the walls!")
+    
+
 
 # ===========================================================================
 # CONTROL FUNCTIONS
@@ -501,10 +586,9 @@ def start_new_adventure(player_info_arg):
 
     while True:
         print_new_dungeon()
-        print("You enter a room, and you see a red door to your left "
-              "and blue and green doors to your right.")
+        print("You see six doors: red, blue, green, treasure, puzzle, trap.")
         door_picked = input("Do you pick the red door, blue door, "
-                            "or green door? > ")
+                            "green door, treasure door, puzzle door and trap door? > ")
 
         # We compare only the first few characters so that inputs like
         # "red door", "blue", or "green one" all work.
@@ -516,6 +600,12 @@ def start_new_adventure(player_info_arg):
             room_result = blissful_ignorance_of_illusion_room(player_info_arg)
         elif door.startswith("green"):
             room_result = green_magic_room(player_info_arg)
+        elif door.startswith("treasure"):
+            room_result = treasure_room(player_info_arg)
+        elif door.startswith("puzzle"):
+            room_result = puzzle_room(player_info_arg)
+        elif door.startswith("trap"):
+            room_result = trap_room(player_info_arg)
         else:
             print("Sorry, it's either 'red', 'blue', or 'green' as the "
                   "answer. You're the weakest link, goodbye!")

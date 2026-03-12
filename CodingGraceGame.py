@@ -441,6 +441,45 @@ def green_magic_room(player_info_arg):
         return "flee"
 
 
+def purple_shadow_realm_room(player_info_arg):
+    """The Purple Room: roll a dice to determine your fate."""
+    print_magician() #change to ghost
+    print("\nYou have entered the Purple Room.")
+
+    player_info_arg["location"] = "Purple Room"
+
+    damage_or_healing = 0
+    player_info_arg["health"] += damage_or_healing
+
+    player_info_arg["choices"].append("Purple Room")
+    show_player_info(player_info_arg) 
+
+    print("A ghost  appears in front of you holding two die.")
+    print("'Roll higher than me and gain health points. Roll lower and lose health points.")
+
+    player_roll = random.randint(1,6)
+    ghost_roll = random.randint(1,6)
+
+    print(f"You rolled: {player_roll}")
+    print(f"The ghost rolled: {ghost_roll}")
+
+    if player_roll > ghost_roll:
+        damage_or_healing = player_roll
+        player_info_arg["health"] += damange_or_healing
+        player_info_arg["health"] = min(200, player_info_arg["health"])
+        print(f"You win! You gain {damage_or_healing} health points.")
+
+    elif player_roll < ghost_roll:
+        damage_or_healing = ghost_roll
+        player_info_arg["health"] -= damange_or_healing
+        player_info_arg["health"] = min(0, player_info_arg["health"])
+        print(f"You lose! You lose {damage_or_healing} health points.")
+    
+    else:
+        print(f"It's a tie! You still have {player_info_arg["health"]} health points.")
+
+    return player_info_arg
+
 # ===========================================================================
 # CONTROL FUNCTIONS
 # ===========================================================================

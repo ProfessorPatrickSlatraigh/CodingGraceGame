@@ -440,7 +440,129 @@ def green_magic_room(player_info_arg):
         print("The magician waves his hand and you are whisked away...\n")
         return "flee"
 
+def golden_casino_room(player_info_arg):
+    """A dazzling golden casino where luck determines your fate."""
+    print("\n=== GOLDEN CASINO ROOM ===")
+    print("Bright golden lights flash all around you.")
+    print("A dealer smiles and places a single golden coin on the table.")
+    print('"Care to test your luck?"')
 
+    player_info_arg["location"] = "Golden Casino Room"
+
+    player_info_arg["health"] += 5
+    if player_info_arg["health"] > 200:
+        player_info_arg["health"] = 200
+    elif player_info_arg["health"] < 0:
+        player_info_arg["health"] = 0
+
+    item = "Golden Chip"
+    if item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(item)
+        print("You receive a Golden Chip!")
+
+    player_info_arg["choices"].append("Golden Casino Room")
+
+    show_player_info(player_info_arg)
+
+    print("The dealer offers a game of chance.")
+    choice = input("[play | flee] > ").strip().lower()
+
+    if choice == "play":
+        outcome = random.choice(["win", "lose", "escape"])
+
+        if outcome == "win":
+            you_won("Jackpot! You win the casino's grand prize!")
+        elif outcome == "lose":
+            you_died("The casino takes everything. House always wins.")
+        else:
+            print("You break even and slip out of the casino quietly.")
+            return "flee"
+
+    elif "flee" in choice:
+        return "flee"
+
+    else:
+        you_died("The dealer dislikes confusion. Security escorts you out permanently.")
+
+    return player_info_arg
+
+#Author 1
+def purple_hidden_ingredient_room(player_info_arg):
+    """Try guessing the hidden ingredient in this Bolognese Pasta Dish."""
+
+    print("\n==== Guessing the Hidden Ingredient? ====")
+    print("The chef appears behind the counter.")
+    print("The dish is going to be Bolognese pasta.")
+    print("The original recipe includes ground beef, crushed tomatoes, garlic, tomato paste, onion, milk, salt, and oregano.")
+    print("You only have one chance to guess the hidden ingredient to receive a gold coin.")
+
+    player_info_arg["location"] = "purple_hidden_ingredient_room"
+    player_info_arg["choices"].append("purple_hidden_ingredient_room")
+
+    show_player_info(player_info_arg)
+
+    damage = 10
+    knowledge = "Guessing Skills"
+
+    player_info_arg["health"] -= damage
+
+    if knowledge not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(knowledge)
+        print(f"The painful truth costs you {damage} health but grants you {knowledge}.")
+
+    print("You either guess the ingredient correctly or leave right now.")
+
+    choice = input("Type 'Play' to guess or 'flee' to leave: ")
+
+    if choice == "Play":
+        guess = input("Guess the hidden ingredient (Paprika Powder, Nutmeg Powder, Mushroom Powder): ")
+
+        if guess == "Nutmeg Powder":
+            you_won("You guessed the hidden ingredient correctly. Congratulations! You earned a gold coin!")
+        else:
+            print("You lost the guessing game. Get out of here!")
+
+    elif choice == "flee":
+        print("I'll be making my way out of here. I'm not a big pasta fan.")
+        return "flee"
+##2 
+
+def silver(player_info_arg):
+    """Silver room where the player can read books or leave."""
+
+    # Enter the room
+    print("\nYou enter the Silver Room.")
+    print("Shelves full of old books surround you.")
+
+    # Update player location
+    player_info_arg["location"] = "Silver Room"
+
+    # Give the player an item
+    item = "Ancient Book"
+    if item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(item)
+        print("You found an Ancient Book!")
+
+    # Track room visit
+    player_info_arg["choices"].append("Silver Room")
+
+    show_player_info(player_info_arg)
+
+    # Ask player what to do
+    action = input("Do you read a book or leave? > ").strip().lower()
+
+    if action.startswith("read"):
+        print("You learn something useful from the books.")
+        player_info_arg["health"] += 5
+        return player_info_arg
+
+    elif action.startswith("leave"):
+        print("You quietly leave the Silver Room.")
+        return "flee"
+
+    else:
+        you_died("A cursed book drains your life!")
+        
 # ===========================================================================
 # CONTROL FUNCTIONS
 # ===========================================================================
@@ -502,12 +624,12 @@ def start_new_adventure(player_info_arg):
     while True:
         print_new_dungeon()
         print("You enter a room, and you see a red door to your left "
-              "and blue and green doors to your right.")
-        door_picked = input("Do you pick the red door, blue door, "
+              "and blue and green doors to your right and a gold, purple and silver room.")
+        door_picked = input("Do you pick the red door, blue door, silver door, gold door, purple door "
                             "or green door? > ")
 
         # We compare only the first few characters so that inputs like
-        # "red door", "blue", or "green one" all work.
+        # "red door", "blue", or, " purple ","silver", "gold" , "green one" all work.
         door = door_picked.strip().lower()
 
         if door.startswith("red"):
@@ -516,8 +638,14 @@ def start_new_adventure(player_info_arg):
             room_result = blissful_ignorance_of_illusion_room(player_info_arg)
         elif door.startswith("green"):
             room_result = green_magic_room(player_info_arg)
+        elif door.startswith("gold"):
+            room_result = golden_casino_room(player_info_arg)
+        elif door.startswith("purple"):
+            room_result = purple_hidden_ingredient_room(player_info_arg)
+        elif door.startswith("silver"):
+            room_result = silver(player_info_arg)
         else:
-            print("Sorry, it's either 'red', 'blue', or 'green' as the "
+            print("Sorry, it's either 'red', 'blue', 'silver','gold' , 'purple' or 'green' as the "
                   "answer. You're the weakest link, goodbye!")
             # Continue the loop so the player can try again.
             continue

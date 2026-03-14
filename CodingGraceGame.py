@@ -490,6 +490,7 @@ def pink_floral_hall_room(player_info_arg):
 
     # Optional: call an ASCII art function here
     print("\nYou have entered the Pink Floral Room.")
+    print_flowers()
 
     # --- Update player state (CONTRACT items 1 and 2) ---
     player_info_arg["location"] = "Pink Floral Room"
@@ -853,6 +854,16 @@ def print_ghost():
     print(r"                       `..' ")
     print()
 
+def print_flowers():
+    print("      _(_)_")
+    print("     (_)@(_)")
+    print("       (_)")
+    print("        |")
+    print("      \\ | /")
+    print("       \\|/")
+    print("        |")
+    print()
+   
 
 # ===========================================================================
 # ENTRY POINT

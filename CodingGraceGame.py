@@ -852,14 +852,14 @@ def print_ghost():
 
 def print_flowers():
     print()
-    print(r"            .--. ")
-    print(r"          .'_\/_'. ")
-    print(r"          '. /\ .' ")
-    print(r"            "||" ")
-    print(r"             || /\ ")
-    print(r"          /\ ||//\) ")
-    print(r"         (/\\||/ ")
-    print(r"      ______\||/_______ ")
+    print(r"            .--. ")
+    print(r"          .'_\/_'. ")
+    print(r"          '. /\ .' ")
+    print(r"            "||" ")
+    print(r"             || /\  ")
+    print(r"          /\ ||//\) ")
+    print(r"         (/\\||/  ")
+    print(r"      ______\||/_______")
     print()
 
 

@@ -524,7 +524,7 @@ def pink_floral_hall_room(player_info_arg): #CONTRACT ITEM 1
             # Choices for the gate
             gate_choice = input("Should you try to open the gate? (yes/no) > ").lower()
             if "y" in gate_choice and "Floral Key" in player_info_arg["inventory"]:
-                print("The Floral Key turns smoothly. The gate creaks open to another room!")
+                print("The Floral Key turns smoothly. The gate creeks open to another room!")
                 return player_info_arg #CONTRACT ITEM 7 
             else:
                 print("The gate is locked. You should go back.")

@@ -485,27 +485,22 @@ def purple_shadow_realm_room(player_info_arg): # CONTRACT ITEM 1
     show_player_info(player_info_arg) #CONTRACT ITEM 6
     return player_info_arg #CONTRACT ITEM 7
 
-def pink_floral_hall_room(player_info_arg):
+def pink_floral_hall_room(player_info_arg): #CONTRACT ITEM 1
     """The Floral Hall: A Bush Maze filled with water beneath, with a boat to navigate through the corridor."""
 
-    # Optional: call an ASCII art function here
+    # Call an ASCII art function here
     print("\nYou have entered the Pink Floral Room.")
     print_flowers()
 
-    # --- Update player state (CONTRACT items 1 and 2) ---
-    player_info_arg["location"] = "Pink Floral Room"
-    player_info_arg["choices"].append("Pink Floral Room")
+    # --- Update player state 
+    player_info_arg["location"] = "Pink Room" #CONTRACT ITEM 2
+    
+    player_info_arg["choices"].append("Pink Room") #CONTRACT ITEM 5
 
     # --- Room narrative and interaction ---
     print("\n--- The Pink Floral Hall ---")
     print("The air is sweet but cold. Beneath a canopy of glowing pink tulips,")
     print("a shallow canal winds through a dense hedge maze.")
-
-    # --- Display current state (CONTRACT item 3) ---
-    show_player_info(player_info_arg)
-
-    if "flee" in player_info_arg["choices"]:
-        return "flee"
 
     # The Maze
     print("\n--- The Maze or The Alleyway ---")
@@ -518,9 +513,9 @@ def pink_floral_hall_room(player_info_arg):
             print("You navigated the boat through the floral hedges of the maze walls.")
             if "Floral Key" not in player_info_arg["inventory"]:
                 print("You spot something sparkly underwater... You stick your hand in and found the Floral Key!")
-                player_info_arg["inventory"].append("Floral Key")
+                player_info_arg["inventory"].append("Floral Key") #CONTRACT ITEM 4
                 print("The key is now in your inventory!")
-            if player_info_arg["health"] < 100:
+            if player_info_arg["health"] < 100: #CONTRACT ITEM 3
               player_info_arg["health"] += 10
               print("The floral scent surrounds you. You gain 10 HP!")
 
@@ -530,7 +525,7 @@ def pink_floral_hall_room(player_info_arg):
             gate_choice = input("Should you try to open the gate? (yes/no) > ").lower()
             if "y" in gate_choice and "Floral Key" in player_info_arg["inventory"]:
                 print("The Floral Key turns smoothly. The gate creaks open to another room!")
-                return player_info_arg # CONTRACT item 4a: normal completion
+                return player_info_arg #CONTRACT ITEM 7 
             else:
                 print("The gate is locked. You should go back.")
                 choice = input("Type [flee] to go back > ").lower()
@@ -539,20 +534,19 @@ def pink_floral_hall_room(player_info_arg):
                 if "flee" not in choice:
                     print("Invalid choice. Please type 'flee'.")
                     continue
-                return "flee" # CONTRACT item 4b: flee
-
+                return "flee" #CONTRACT ITEM 7
 
       elif "alleyway" in action:
             print("The alleyway is pitch black. You feel eyes watching you...")
             # Health penalty is given
-            player_info_arg["health"] -= 30
+            player_info_arg["health"] -= 30 #CONTRACT ITEM 3
             print("A shadowy figure strikes you out of nowhere! You lost 30 HP.")
-            if player_info_arg["health"] <= 0:
-                return you_died("The shadows claimed you.") # CONTRACT item 5
+            if player_info_arg["health"] <= 0: 
+                return you_died("The shadows claimed you.") # CONTRACT ITEM 8
             else:
                 show_player_info(player_info_arg)
                 print("You should continue your journey forward.")
-                return player_info_arg # Normal completion after taking damage
+                return player_info_arg #CONTRACT ITEM 7
 
       else:
         invalid_choice = True
@@ -561,8 +555,11 @@ def pink_floral_hall_room(player_info_arg):
           invalid_choice = input("Do you want to try again? (yes/no) > ").lower()
           if "y" in invalid_choice:
             continue
-      
-      return player_info_arg
+
+    # --- Display current state 
+    show_player_info(player_info_arg) #CONTRACT ITEM 6
+    
+      return player_info_arg #CONTRACT ITEM 7
 
 # ===========================================================================
 # CONTROL FUNCTIONS

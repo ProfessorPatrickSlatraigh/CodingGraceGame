@@ -855,7 +855,7 @@ def print_flowers():
     print(r"            .--. ")
     print(r"          .'_\/_'. ")
     print(r"          '. /\ .' ")
-    print(r"            "||" ")
+    print(r"            '||' ")
     print(r"             || /\  ")
     print(r"          /\ ||//\) ")
     print(r"         (/\\||/  ")

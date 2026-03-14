@@ -556,10 +556,10 @@ def pink_floral_hall_room(player_info_arg): #CONTRACT ITEM 1
           if "y" in invalid_choice:
             continue
 
-    # --- Display current state 
+    # --- Display current state
     show_player_info(player_info_arg) #CONTRACT ITEM 6
-    
-      return player_info_arg #CONTRACT ITEM 7
+
+    return player_info_arg #CONTRACT ITEM 7
 
 # ===========================================================================
 # CONTROL FUNCTIONS

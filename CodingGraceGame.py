@@ -494,7 +494,7 @@ def pink_floral_hall_room(player_info_arg): #CONTRACT ITEM 1
 
     # --- Update player state 
     player_info_arg["location"] = "Pink Room" #CONTRACT ITEM 2
-    
+
     player_info_arg["choices"].append("Pink Room") #CONTRACT ITEM 5
 
     # --- Room narrative and interaction ---
@@ -558,7 +558,6 @@ def pink_floral_hall_room(player_info_arg): #CONTRACT ITEM 1
 
     # --- Display current state
     show_player_info(player_info_arg) #CONTRACT ITEM 6
-
     return player_info_arg #CONTRACT ITEM 7
 
 # ===========================================================================
@@ -852,15 +851,17 @@ def print_ghost():
     print()
 
 def print_flowers():
-    print("      _(_)_")
-    print("     (_)@(_)")
-    print("       (_)")
-    print("        |")
-    print("      \\ | /")
-    print("       \\|/")
-    print("        |")
     print()
-   
+    print(r"            .--. ")
+    print(r"          .'_\/_'. ")
+    print(r"          '. /\ .' ")
+    print(r"            "||" ")
+    print(r"             || /\ ")
+    print(r"          /\ ||//\) ")
+    print(r"         (/\\||/ ")
+    print(r"      ______\||/_______ ")
+    print()
+
 
 # ===========================================================================
 # ENTRY POINT

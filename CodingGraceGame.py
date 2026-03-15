@@ -501,26 +501,35 @@ def start_new_adventure(player_info_arg):
 
     while True:
         print_new_dungeon()
-        print("You enter a room, and you see a red door to your left "
-              "and blue and green doors to your right.")
-        door_picked = input("Do you pick the red door, blue door, "
-                            "or green door? > ")
+        print("You enter a room, and you see a red door, blue door, and green" 
+              " door to your right."
+              " On your left you see a brown door a purple door and a yellow one.")
+        door_picked = input("Which door do you choose? > ")
 
         # We compare only the first few characters so that inputs like
         # "red door", "blue", or "green one" all work.
         door = door_picked.strip().lower()
 
-        if door.startswith("red"):
+        if door.startswith('red'):
             room_result = painful_truth_of_reality_room(player_info_arg)
-        elif door.startswith("blue"):
+        elif door.startswith('blue'):
             room_result = blissful_ignorance_of_illusion_room(player_info_arg)
-        elif door.startswith("green"):
+        elif door.startswith('green'):
             room_result = green_magic_room(player_info_arg)
+
+        # New rooms
+        elif door.startswith('brown'):
+            room_result = brown_chamber_room(player_info_arg)
+        elif door.startswith('yellow'):
+            room_result = yellow_chamber_room(player_info_arg)
+        elif door.startswith('purple'):
+            room_result = purple_chamber_of_choices_room(player_info_arg)
+
         else:
-            print("Sorry, it's either 'red', 'blue', or 'green' as the "
-                  "answer. You're the weakest link, goodbye!")
-            # Continue the loop so the player can try again.
+            print('Please enter one of the six door names.')
             continue
+            # Continue the loop so the player can try again.
+            
 
         # If the room returned "flee", we loop back to the door choice.
         # If it returned normally (Blue Room after the guard), we break out.
@@ -718,6 +727,109 @@ def print_new_dungeon():
 # the script is executed directly (e.g., `python3 game.py`).  If someone
 # imports this file as a module, the game will NOT start automatically —
 # they can call main(player_info) themselves when ready.
+def brown_chamber_room(player_info_arg):
+    """Brown Chamber: a riddle challenge in an eerie latrine."""
+    print("\n=== THE BROWN CHAMBER ===")
+    print("You enter a dark room lined with large chamber pots.")
+    print("A dim brown light glows faintly on the floor.")
+    print("Kings and peasants both need me, yet none will brag about it.")
+    print("I hold what no one wants to keep,")
+    print("and smell of what you'd rather forget. What am I?")
+
+    player_info_arg["location"] = "Brown Chamber"
+    player_info_arg["health"] -= 10
+    if player_info_arg["health"] < 0:
+        player_info_arg["health"] = 0
+
+    artifact = "Chamber pot"
+    if artifact not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(artifact)
+        print(f"A dusty {artifact} materialises in your hands. You grimace.")
+
+    player_info_arg["choices"].append("Brown Chamber")
+    show_player_info(player_info_arg)
+
+    answer = input("Your answer > ").strip().lower()
+
+    if answer == "chamber pot" or answer == "pot":
+        you_won("Correct! The Sewers open for you to crawl through and escape to freedom!")
+    elif "flee" in answer:
+        return "flee"
+    else:
+        you_died("Wrong answer. The smell overwhelms you. You pass out and die. ")
+
+    return player_info_arg
+
+
+def purple_chamber_of_choices_room(player_info_arg):
+    """The Purple Chamber: a room with a treasure and a life or death choice."""
+    
+    print_monster()
+    print("\nYou have now entered the Purple Chamber of Choices.")
+    print("You see a glowing treasure and wonder if theres any traps")
+
+    player_info_arg["location"] = "Purple Chamber of Choices"
+    player_info_arg["health"] -=15
+    if player_info_arg["health"] < 0:
+        player_info_arg["health"] = 0
+
+    treasure = "Amethyst Crown"
+    if treasure not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(treasure)
+        print(f"A {treasure} has now shown up in your hand to add in your inventory")
+
+    player_info_arg["choices"].append("Purple Chamber of Choices")
+    show_player_info(player_info_arg)
+
+    print("The treasure you found has now moved to one of three areas.")
+    print("You see a monster in the room along with three choices (left, middle, or right)")
+    print("If you make the wrong choice the monster will get to you so be careful!")
+
+    choice = input("Choose left, middle, or right, or try to flee > ").strip().lower()
+
+    if "left" in choice:
+        you_died("The monster smiled as you walked right into its area and now you died")
+    elif "middle" in choice:
+        print("You chose the best option allowing you to leave!")
+    elif "right" in choice:
+        print("The monster had a friend here but this friend was nicer to you.")
+        print("While you don't get the treasure you escape with your life.")
+    elif "flee" in choice:
+        return "flee"
+    else:
+        you_died("Due to your confusion the monster got to you and you have died")
+
+    return player_info_arg
+    
+
+
+def yellow_chamber_room(player_info_arg):
+    """Yellow Chamber: a blinding room of golden light and hidden traps."""
+    print("\n=== THE YELLOW CHAMBER ===")
+    print("The room glows with an intense golden light.")
+    print("A meme is carved into the floor: What is 9 + 10?" " 21?")
+
+    player_info_arg["location"] = "Yellow Chamber"
+    player_info_arg["health"] -= 10
+
+    item = "Golden Coin"
+    if item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(item)
+        print(f"You found a {item}!")
+
+    player_info_arg["choices"].append("Yellow Chamber")
+    show_player_info(player_info_arg)
+
+    action = input("[answer | flee] > ").strip().lower()
+    if "21" in action:
+        you_won("Correct! 21")
+    elif "flee" in action:
+        return "flee"
+    else:
+        you_died("Wrong answer. The golden light blinds you permanently.")
+
+    return player_info_arg
+    
 
 if __name__ == '__main__':
     player_info = main(player_info)

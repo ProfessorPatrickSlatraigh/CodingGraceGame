@@ -441,6 +441,35 @@ def green_magic_room(player_info_arg):
         return "flee"
 
 
+def purple_mystery_room(player_info_arg):
+    """A mysterious purple room with a strange puzzle."""
+
+    print("\nYou have entered the Purple Room.")
+
+    player_info_arg["location"] = "Purple Room"
+    player_info_arg["health"] -= 10
+
+    item = "Purple Crystal"
+    if item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(item)
+        print("You found a Purple Crystal!")
+
+    player_info_arg["choices"].append("Purple Room")
+
+    show_player_info(player_info_arg)
+
+    print("You see a mysterious inscription on the wall:")
+    print("What has keys but can't open locks?")
+    answer = input("Your answer: ").strip().lower()
+
+    if answer == "piano":
+        you_won("You solved the puzzle and escaped!")
+    elif "flee" in answer:
+        return "flee"
+    else:
+        you_died("Wrong answer! The puzzle traps you forever.")
+
+
 # ===========================================================================
 # CONTROL FUNCTIONS
 # ===========================================================================
@@ -501,10 +530,10 @@ def start_new_adventure(player_info_arg):
 
     while True:
         print_new_dungeon()
-        print("You enter a room, and you see a red door to your left "
-              "and blue and green doors to your right.")
+        print("You enter a room, and you see a red door to your left, "
+              "blue and green doors to your right, and a purple door straight ahead.")
         door_picked = input("Do you pick the red door, blue door, "
-                            "or green door? > ")
+                            "green door, or purple door? > ")
 
         # We compare only the first few characters so that inputs like
         # "red door", "blue", or "green one" all work.
@@ -516,8 +545,10 @@ def start_new_adventure(player_info_arg):
             room_result = blissful_ignorance_of_illusion_room(player_info_arg)
         elif door.startswith("green"):
             room_result = green_magic_room(player_info_arg)
+        elif door.startswith("purple"):
+            room_result = purple_mystery_room(player_info_arg)
         else:
-            print("Sorry, it's either 'red', 'blue', or 'green' as the "
+            print("Sorry, it's either 'red', 'blue', 'green', or 'purple' as the "
                   "answer. You're the weakest link, goodbye!")
             # Continue the loop so the player can try again.
             continue
@@ -684,6 +715,34 @@ def print_magician():
     print(r"                                             |||         ||| ")
     print(r"                                             |||         ||| ")
     print(r"                                            (___)       (___) ")
+    print()
+
+
+def print_purple():
+    print()
+    print(r"                                                _______ ")
+    print(r"                                               /       \ ")
+    print(r"                                              /  ? ? ?  \ ")
+    print(r"                                             /___________ \ ")
+    print(r"                                            |             | ")
+    print(r"                                            |   MYSTERY   | ")
+    print(r"                                             \   PUZZLE   / ")
+    print(r"                                              \_________/ ")
+    print(r"                                               ||||||||| ")
+    print(r"                                               ||||||||| ")
+    print(r"                                             ___/  _  \___ ")
+    print(r"                                            /    |   |    \ ")
+    print(r"                                           /     |   |     \ ")
+    print(r"                                          |      |   |      | ")
+    print(r"                                           \_____|___|_____/ ")
+    print(r"                                             /           \ ")
+    print(r"                                            /             \ ")
+    print(r"                                           |   PURPLE      | ")
+    print(r"                                            \_____________/ ")
+    print(r"                                             |||       ||| ")
+    print(r"                                             |||       ||| ")
+    print(r"                                             |||       ||| ")
+    print(r"                                            (___)     (___) ")
     print()
 
 

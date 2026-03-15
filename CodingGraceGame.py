@@ -392,7 +392,6 @@ def painful_truth_of_reality_room(player_info_arg):
     else:
         you_died("You died. Well, that was tasty!")
 
-
 def green_magic_room(player_info_arg):
     """The Green Room: play Rock, Paper, Scissors against a magician.
 
@@ -481,6 +480,141 @@ def get_player_name(player_info_arg):
     return player_info_arg
 
 
+def purple_waterfall_room(player_info_arg):
+    """A room that is a halleway that leads to a massive waterfall."""
+
+    # 2. Announce the room
+    print("\nYou have entered the Purple Room.")
+    print("A massive intense waterfall is at the end of the hall.")
+
+    # 3. Update player state ─── REQUIRED ────────────────────────────────────
+    player_info_arg["location"] = "Purple Room"
+
+    damage_or_healing = 15   # positive = heal, negative = damage
+    player_info_arg["health"] += damage_or_healing
+
+    item = "Aqua Trident"
+    if item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(item)
+        print(f"You found a {item}!")
+
+    player_info_arg["choices"].append("Purple Room")
+
+    # 4. Display state ─── REQUIRED ──────────────────────────────────────────
+    show_player_info(player_info_arg)
+
+    # 5. Room narrative and interaction
+    print("You should head towards the waterfall.")
+    print("Type 'drink' to drink from the waterfall or type 'flee' to escape.")
+
+    action = input("> ").strip().lower()
+
+    if action == "drink":
+        print("The magical water restores your energy.")
+        return player_info_arg
+
+    elif action == "jump":
+        you_died("You jump into the waterfall and are crushed by the current.")
+
+    elif "flee" in action:
+        return "flee"
+
+    return player_info_arg
+
+
+def orange_flame_room(player_info_arg):
+    """The Orange Flame Room: survive a fiery chamber by making the right choice."""
+
+# 1. Announce the room
+    print("\nYou have entered the Orange Flame Room.")
+    print("The room glows with fierce orange fire and the air feels impossible to breathe.")
+
+# 2. Update player state
+    player_info_arg["location"] = "Orange Flame Room"
+
+    #Player takes fire damage
+    damage = 10
+    player_info_arg["health"] -= damage
+
+    # Add special item if not already in inventory
+    item = "Flame Shield"
+    if item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(item)
+        print(f"You found a {item}!")
+
+    # Record that the player visited this room
+    player_info_arg["choices"].append("Orange Flame Room")
+
+# 3. Display player status
+    show_player_info(player_info_arg)
+
+# 4. Room narrative and player interaction
+    print("A wall of fire rises in front of you.")
+    print("Type 'shield' to push through the flames, 'jump' to leap into them, or 'flee' to escape.")
+
+    action = input("> ").strip().lower()
+
+    # Player survives using the shield
+    if action == "shield":
+        print("You raise the Flame Shield and force your way through safely.")
+        return player_info_arg
+    
+    # Player dies by jumping into the fire
+    elif action == "jump":
+        you_died("You jump straight into the flames and are swallowed by the fire")
+
+     # Player flees and returns to the dungeon doors
+    elif "flee" in action:
+        return "flee"
+    
+    # Any other input leads to death
+    else:
+        you_died("You freeze for too long and the fire closes in around you")
+
+
+def white_sanctuary_room(player_info_arg):
+    
+    """A peaceful white sanctuary watched over by a silent priest."""
+    #Display ASCII Art
+    print_white_priest()
+    #Announce Room
+    print("\nYou have entered the White Room.")
+    print("A quiet sanctuary of white stone surrounds you.")
+    print("A mysterious priest stands beside a glowing fountain.")
+
+    # REQUIRED updates
+    player_info_arg["location"] = "White Room"
+
+    healing = 20
+    player_info_arg["health"] += healing
+
+    item = "Pearl Talisman"
+    if item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(item)
+        print(f"You received a {item}.")
+
+    player_info_arg["choices"].append("White Room")
+
+    # REQUIRED display
+    show_player_info(player_info_arg)
+    #Room Narrative
+    print("\nThe priest gestures toward the fountain.")
+    print("Type 'drink' to drink the sacred water.")
+    print("Type 'flee' to quietly leave the sanctuary.")
+
+    action = input("> ").strip().lower()
+
+    if action == "drink":
+        print("The sacred water fills you with calm strength.")
+        return player_info_arg
+
+    elif "flee" in action:
+        print("You bow respectfully and leave the sanctuary.")
+        return "flee"
+
+    else:
+        you_died("You anger the priest and a blinding light consumes you")
+
 def start_new_adventure(player_info_arg):
     """Presents the three-door choice and routes to the selected room.
 
@@ -499,15 +633,12 @@ def start_new_adventure(player_info_arg):
         player_info_arg: The player state dictionary.
     """
 
+
+def start_new_adventure(player_info_arg):
     while True:
         print_new_dungeon()
-        print("You enter a room, and you see a red door to your left "
-              "and blue and green doors to your right.")
-        door_picked = input("Do you pick the red door, blue door, "
-                            "or green door? > ")
-
-        # We compare only the first few characters so that inputs like
-        # "red door", "blue", or "green one" all work.
+        print("You see six doors: red, blue, green, purple, orange, and white.")
+        door_picked = input("Which door do you choose? > ")
         door = door_picked.strip().lower()
 
         if door.startswith("red"):
@@ -516,19 +647,20 @@ def start_new_adventure(player_info_arg):
             room_result = blissful_ignorance_of_illusion_room(player_info_arg)
         elif door.startswith("green"):
             room_result = green_magic_room(player_info_arg)
+        elif door.startswith("purple"):
+            room_result = purple_waterfall_room(player_info_arg)
+        elif door.startswith("orange"):
+            room_result = orange_flame_room(player_info_arg)
+        elif door.startswith("white"):
+            room_result = white_sanctuary_room(player_info_arg)
         else:
-            print("Sorry, it's either 'red', 'blue', or 'green' as the "
-                  "answer. You're the weakest link, goodbye!")
-            # Continue the loop so the player can try again.
+            print("Please enter one of the six door names.")
             continue
 
-        # If the room returned "flee", we loop back to the door choice.
-        # If it returned normally (Blue Room after the guard), we break out.
         if room_result != "flee":
             break
 
     return player_info_arg
-
 
 def main(player_info_main):
     """Main entry point: greets the player, runs the adventure, says goodbye.
@@ -632,6 +764,33 @@ def print_guard():
     print(r"                              ||   \/  #|     |_='_(     |  =_(_ ")
     print(r"                              ||  _/\_  |    /     =\    /  '  =\ ")
     print(r"                               \\\/ \/ )/    |=____#|    '=....#| ")
+    print()
+# ---------------------------------------------------------------------------
+# PRIEST ASCII ART
+# Source: https://ascii.co.uk/art/priest
+# ---------------------------------------------------------------------------
+def print_white_priest():
+    print()
+    print(r"                    ,-----.")
+    print(r"                   #,-. ,-.#")
+    print(r"                  () a   e ()")
+    print(r"                  (   (_)   )")
+    print(r"                  #\_  -  _/#")
+    print(r"                ,'   `\"\"\"`    `.")
+    print(r"              ,'      \X/      `.")
+    print(r"             /         X     ____\\")
+    print(r"            /          v   ,`  v  `,")
+    print(r"           /    /         ( <==+==> )")
+    print(r"           `-._/|__________\   ^   /")
+    print(r"          (\\)  |______@____\  ^  /")
+    print(r"            \\  |     ( )    \ ^ /")
+    print(r"             )  |             \^/")
+    print(r"            (   |             |v")
+    print(r"           <(^)>|             |")
+    print(r"             v  |             |")
+    print(r"                |             |")
+    print(r"        ZOT     |_.--.__ .--._|")
+    print(r"                  `==='  `==='")
     print()
 
 

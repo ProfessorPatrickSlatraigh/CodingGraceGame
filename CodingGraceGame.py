@@ -440,6 +440,57 @@ def green_magic_room(player_info_arg):
         print("The magician waves his hand and you are whisked away...\n")
         return "flee"
 
+def shadow_room(player_info_arg):
+    """The Shadow Room: a dark room that drains health but rewards bravery."""
+    print("\nYou have entered the Shadow Room.")
+
+    player_info_arg["location"] = "Shadow Room"
+
+    damage = 15
+    item = "Shadow Cloak"
+    player_info_arg["health"] -= damage
+
+    if item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(item)
+        print(f"The darkness costs you {damage} health but grants you the {item}.")
+
+    player_info_arg["choices"].append("Shadow Room")
+    show_player_info(player_info_arg)
+
+    print("A dark figure blocks your path. Do you flee or face it?")
+    next_move = input("> ")
+
+    if "flee" in next_move:
+        return "flee"
+    else:
+        you_died("The shadow consumed you whole!")
+
+
+def shadow_room(player_info_arg):
+    """The Shadow Room: a dark room that drains health but rewards bravery."""
+    print("\nYou have entered the Shadow Room.")
+
+    player_info_arg["location"] = "Shadow Room"
+
+    damage = 15
+    item = "Shadow Cloak"
+    player_info_arg["health"] -= damage
+
+    if item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(item)
+        print(f"The darkness costs you {damage} health but grants you the {item}.")
+
+    player_info_arg["choices"].append("Shadow Room")
+    show_player_info(player_info_arg)
+
+    print("A dark figure blocks your path. Do you flee or face it?")
+    next_move = input("> ")
+
+    if "flee" in next_move:
+        return "flee"
+    else:
+        you_died("The shadow consumed you whole!")
+
 
 # ===========================================================================
 # CONTROL FUNCTIONS

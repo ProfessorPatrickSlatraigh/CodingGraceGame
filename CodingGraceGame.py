@@ -610,9 +610,6 @@ def yellow_lemon_farm_room(player_info_arg):
 
 # CONTRACT item 9: this room does not modify start_new_adventure(), main(),
 # any existing room function, or any global variables
-# ===========================================================================
-# CONTROL FUNCTIONS
-# ===========================================================================
 # CONTRACT item 1: accepts exactly one parameter named player_info_arg
 def white_crystal_boba_room(player_info_arg):
     """White Room: a bright room with crystal boba."""
@@ -662,6 +659,9 @@ def white_crystal_boba_room(player_info_arg):
 
 # CONTRACT item 9: this room does not modify start_new_adventure(), main(),
 # any existing room function, or any global variables
+# ===========================================================================
+# CONTROL FUNCTIONS
+# ===========================================================================
 def get_player_name(player_info_arg):
     """Prompts the player for their name and optionally assigns a nickname.
 

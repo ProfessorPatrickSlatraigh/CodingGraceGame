@@ -491,6 +491,61 @@ def shadow_room(player_info_arg):
     else:
         you_died("The shadow consumed you whole!")
 
+def purple_room(player_info_arg):
+    """Purple room: Encounter with a rain monster called Pain.
+    - Physical attacks = lose instantly
+    - Must land 3 illusion attacks known as Genjutsu to win
+    """
+    print("\n🌧️ You step into the Purple Room and it is pouring rain.")
+    print('A voice cuts through the storm: "You will know pain."')
+
+    # --- Update player state ---
+    player_info_arg["location"] = "Purple Room"
+
+    healing = 10
+    player_info_arg["health"] += healing
+    player_info_arg["choices"].append("Purple Room")
+    print(f"\nThe cold rain snaps you awake. +{healing} health.")
+
+    show_player_info(player_info_arg)
+
+    print("\nPain stands ahead, unmoving.")
+    print("You feel like you're fighting a storm wearing a body.")
+
+    genjutsu_hits = 0
+    needed_hits = 3
+
+    while genjutsu_hits < needed_hits:
+        print("\nChoose your move:")
+        print("1) Physical attack (LOSE)")
+        print("2) Genjutsu / illusion attack")
+        print("3) Flee (LOSE)")
+        move = input("> ").strip().lower()
+
+        if move in ["1", "physical", "physical attack", "punch", "kick", "attack"]:
+            print("\nYou rush in with a physical strike!")
+            print('Pain: "Shinra Tensei."')
+            you_died("You were blasted back instantly by Pain")
+
+        elif move in ["2", "genjutsu", "illusion", "jutsu", "genjutsu attack", "illusion attack"]:
+            genjutsu_hits += 1
+            print(f"\nYou cast an illusion / genjutsu! ✅ ({genjutsu_hits}/{needed_hits})")
+
+            if genjutsu_hits < needed_hits:
+                print("Pain shakes it off—barely. You need to keep the pressure.")
+            else:
+                player_info_arg["choices"].append("Defeated Pain (3x Genjutsu)")
+                you_won("You defeated Pain with 3 genjutsu attacks")
+
+        elif move in ["3", "flee", "run", "escape"]:
+            print("\nYou turn to run through the rain...")
+            you_died("Pain uses gravitational pull and slams you into the ground")
+
+        else:
+            print("\nInvalid choice — type 1, 2, or 3.")
+
+    return player_info_arg 
+
 
 # ===========================================================================
 # CONTROL FUNCTIONS

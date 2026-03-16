@@ -440,6 +440,100 @@ def green_magic_room(player_info_arg):
         print("The magician waves his hand and you are whisked away...\n")
         return "flee"
 
+def black_trap_room(player_info_arg):
+    """A dangerous trap room."""
+
+    print("\n=== TRAP ROOM ===")
+    print("You step into a room and hear a CLICK!")
+
+    player_info_arg["location"] = "Trap Room"
+
+    player_info_arg["health"] -= 15
+
+    player_info_arg["choices"].append("Trap Room")
+
+    show_player_info(player_info_arg)
+
+    action = input("[roll | flee] > ").strip().lower()
+
+    if action == "roll":
+        print("You dodge the arrows and escape!")
+        return player_info_arg
+
+    elif "flee" in action:
+        return "flee"
+
+    else:
+        you_died("Arrows hit you from the walls!")
+    
+
+def yellow_treasure_room(player_info_arg):
+    """The Yellow Room: a treasure room filled with dangerous rewards.
+
+    The player may choose between several treasures:
+    - Golden apple: poisonous and fatal
+    - Emerald goblet: knocks the player out and sends them back
+    - Ruby crown of thorns: grants a level increase and a treasure item
+    - Leave the room: safely return to the doors
+    - Gold coins: triggers a cave-in and kills the player
+    """
+    print("\nYou have entered the Yellow Treasure Room.")
+
+    # Update Player Status 
+    player_info_arg["location"] = "Yellow Room"
+
+    special_item = "Ruby Crown of Thorns"
+    player_info_arg["choices"].append("Yellow Room")
+    show_player_info(player_info_arg)
+
+    print("It is a darkly lit cave, with candles dimly lighting the way.")
+    print("Gold coins are scattered everywhere.")
+    print("In front of you is a red carpet leading to an altar with a treasure chest on it.")
+    print("Inside the treasure chest, you find a golden apple, an emerald goblet,")
+    print("and a ruby crown of thorns.\n")
+
+    print("What do you do?")
+    print("1. Take the golden apple")
+    print("2. Take the emerald goblet")
+    print("3. Take the ruby crown of thorns")
+    print("4. Leave the room")
+    print("5. Take all three items!")
+
+    choice = input("> ").strip()
+
+    if choice == "1":
+        print("You take the golden apple and eat it.")
+        you_died("The apple was poisoned")
+
+    elif choice == "2":
+        print("You take the emerald goblet and drink from it.")
+        print("You are knocked out and wake up back at the start of the dungeon.")
+        return "flee"
+
+    elif choice == "3":
+        print("You take the ruby crown of thorns and place it on your head.")
+        if special_item not in player_info_arg["inventory"]:
+            player_info_arg["inventory"].append(special_item)
+            print(f"You gained the {special_item}!")
+        player_info_arg["level"] += 1
+        print(f"You are now level {player_info_arg['level']}.")
+        return player_info_arg
+
+    elif choice == "4":
+        print("You leave the room.")
+        return "flee"
+
+    elif choice == "5":
+        print("You greedily scoop up all the treasures.")
+        print("Suddenly, the room starts shaking violently.")
+        print("The walls crumble around you, and the ground splits open beneath your feet.")
+        you_died("The treasure room collapsed and swallowed you whole")
+
+    else:
+        print("Invalid choice. Please try again.")
+        return "flee"
+    # --- Update player state ---
+    
 
 # ===========================================================================
 # CONTROL FUNCTIONS
@@ -482,7 +576,7 @@ def get_player_name(player_info_arg):
 
 
 def start_new_adventure(player_info_arg):
-    """Presents the three-door choice and routes to the selected room.
+    """Presents the six choice and routes to the selected room.
 
     A while-loop drives the game flow: each iteration shows the dungeon,
     asks the player to pick a door, and dispatches to the corresponding
@@ -498,13 +592,13 @@ def start_new_adventure(player_info_arg):
     Args:
         player_info_arg: The player state dictionary.
     """
+    
 
     while True:
         print_new_dungeon()
         print("You enter a room, and you see a red door to your left "
-              "and blue and green doors to your right.")
-        door_picked = input("Do you pick the red door, blue door, "
-                            "or green door? > ")
+              "blue and green doors to your right,and yellow ,black, and purple doors behind you.")
+        door_picked = input("< Do you pick the red door, blue door, green door,\n yellow door, black door, or purple door? > ")
 
         # We compare only the first few characters so that inputs like
         # "red door", "blue", or "green one" all work.
@@ -516,8 +610,16 @@ def start_new_adventure(player_info_arg):
             room_result = blissful_ignorance_of_illusion_room(player_info_arg)
         elif door.startswith("green"):
             room_result = green_magic_room(player_info_arg)
+
+        elif door.startswith("yellow"):
+            room_result = yellow_treasure_room(player_info_arg)
+        elif door.startswith("black"):
+            room_result = black_trap_room(player_info_arg)
+        elif door.startswith("purple"):
+            room_result = purple_puzzle_room(player_info_arg)
+
         else:
-            print("Sorry, it's either 'red', 'blue', or 'green' as the "
+            print("Sorry, it's either 'red', 'blue','green','yellow','black', or 'purple' as the "
                   "answer. You're the weakest link, goodbye!")
             # Continue the loop so the player can try again.
             continue
@@ -529,6 +631,34 @@ def start_new_adventure(player_info_arg):
 
     return player_info_arg
 
+def purple_puzzle_room(player_info_arg):
+    """A puzzle room where the player must solve a riddle."""
+
+    print("\n=== PUZZLE ROOM ===")
+    print("You step into a mysterious chamber.")
+    print("A voice echoes: Solve the riddle or face your fate.")
+
+    player_info_arg["location"] = "Puzzle Room"
+    player_info_arg["health"] -= 5
+
+    item = "Ancient Key"
+    if item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(item)
+        print(f"You found a {item}!")
+
+    player_info_arg["choices"].append("Puzzle Room")
+
+    show_player_info(player_info_arg)
+
+    answer = input("What has keys but can't open locks? > ").strip().lower()
+
+    if answer == "piano":
+        print("Correct! The door opens and you escape.")
+        return player_info_arg
+    elif "flee" in answer:
+        return "flee"
+    else:
+        you_died("Wrong answer. The room collapses.")
 
 def main(player_info_main):
     """Main entry point: greets the player, runs the adventure, says goodbye.

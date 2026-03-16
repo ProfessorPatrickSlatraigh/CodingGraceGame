@@ -709,7 +709,55 @@ def main(player_info_main):
     # Returning the dictionary lets the caller at the bottom of the script
     # capture the final state (e.g., for testing or post-game display).
     return player_info_main
-
+#room 1 
+def blue_cavern_room(player_health, inventory):
+    """
+    Room Author 1's room: The Blue Cavern
+    """
+    print("\n=== The Blue Cavern ===")
+    print("You enter a glowing blue cavern. Crystals line the walls,")
+    print("casting an eerie light throughout the space.")
+    print("A cool mist swirls around your feet.")
+    
+    # Check if player has required item from previous room
+    if "torch" not in inventory:
+        print("\nWithout a torch, you stumble in the dim light.")
+        player_health -= 10
+        print("You lose 10 health! Current health:", player_health)
+    
+    # Present a choice
+    print("\nIn the center of the cavern, you see two paths:")
+    print("1. Take the crystal bridge across the underground lake")
+    print("2. Crawl through the narrow tunnel on the left")
+    
+    choice = input("What do you do? (enter 1 or 2): ")
+    
+    if choice == "1":
+        print("\nYou carefully cross the crystal bridge.")
+        print("It holds your weight, and you spot a shimmering object.")
+        inventory.append("crystal_shard")
+        print("You found a Crystal Shard! Added to inventory.")
+        player_health += 5  # Small health boost from the beautiful sight
+        print("The beauty refreshes you: +5 health!")
+        
+    elif choice == "2":
+        print("\nYou crawl through the narrow tunnel.")
+        print("It's tight, but you make it through.")
+        print("However, the rough rocks scrape your arms.")
+        player_health -= 5
+        print("You lose 5 health from the scratches!")
+        
+    else:
+        print("\nInvalid choice! You hesitate too long.")
+        print("The mist thickens and you breathe it in.")
+        player_health -= 3
+        print("You lose 3 health from the toxic mist!")
+    
+    print("\nYou exit the Blue Cavern, ready for the next challenge.")
+    print(f"Current health: {player_health}")
+    print(f"Inventory: {inventory}")
+    
+    return player_health, inventory
 
 # ===========================================================================
 # ASCII ART FUNCTIONS

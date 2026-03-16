@@ -490,6 +490,31 @@ def shadow_room(player_info_arg):
         return "flee"
     else:
         you_died("The shadow consumed you whole!")
+def blue_frost_room(player_info_arg):
+    """A frosty corridor with icy puzzles."""
+    # 1) ASCII art (optional)
+    print("╔════ Frost Room ════╗")
+    # 2) Announce the room
+    print("\nYou have entered the Frost Room.")
+    # 3) Update state (example values)
+    player_info_arg["location"] = "Frost Room"
+    damage_or_healing = -5  # damage or healing
+    player_info_arg["health"] += damage_or_healing
+    item = "Ice Crystal"
+    if item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(item)
+    print(f"You found a {item}!")
+    player_info_arg["choices"].append("Frost Room")
+    # 4) Display state
+    show_player_info(player_info_arg)
+    # 5) Interaction (simple)
+    print("You can push forward or examine the room.")
+    action = input("> ").strip().lower()
+    if "forward" in action:
+        return player_info_arg
+    elif "flee" in action:
+        return "flee"
+    return player_info_arg
 
 
 # ===========================================================================

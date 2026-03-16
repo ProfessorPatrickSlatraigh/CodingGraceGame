@@ -440,6 +440,134 @@ def green_magic_room(player_info_arg):
         print("The magician waves his hand and you are whisked away...\n")
         return "flee"
 
+def orange_fire_room(player_info_arg):
+  """The Orange Fire Room: a flaming hot trail."""
+
+    print("\nYou have entered the Orange Fire Room.")
+    print("Flames light the walls around you and the heat burns your skin!")
+
+   #--- Update player state ---
+  player_info_arg["location"] = "Orange Fire Room"
+
+   damage = 15
+   player_info_arg["health"] -= damage
+
+  print(f"The flames burn! You have taken {damage} damage.")
+
+  # Check player health
+  if player_info_arg["health"] <= 0:
+      print("You have been defeated by the flames!")
+      return "flee"
+
+  # Only add the item if the player does not already have it.
+  # This prevents duplicates if the player re-enters the room.
+  fire_item = "Fire Amulet"
+  if fire_item not in player_info_arg["inventory"]:
+      player_info_arg["inventory"].append(fire_item)
+      print(f"You found a {fire_item} and added it to your inventory!")
+      print(f"This item reduces fire {damage}")
+
+  #Track room visit
+  player_info_arg["choices"].append("Orange Fire Room")
+
+  #Show player status
+  show_player_info(player_info_arg)
+
+  print("A lava pit blocks your path.")
+  print("Do you jump over it or search for another way?")
+
+  choice = input("Enter '(J)ump' or '(S)earch': ").lower()
+
+  if choice.startswith("j"):
+    print("You jump over the lava and reach the other side safely!")
+    you_won("You conquered the challenge and escaped the flaming hot dungeon!")
+    return player_info_arg
+  else:
+    print("You search for another path but the flames force you to retreat")
+    return "flee"
+  
+  def pink_crystal_room(player_info_arg):
+    """The Pink Crystal Room: a glowing crystal chamber with healing energy."""
+    print("\nYou have entered the Pink Crystal Room.")
+
+    player_info_arg["location"] = "Pink Crystal Room"
+
+    healing = 10
+    crystal_item = "Pink Crystal"
+    player_info_arg["health"] += healing
+
+    if crystal_item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(crystal_item)
+        print(f"You found a {crystal_item}!")
+
+    player_info_arg["choices"].append("Pink Crystal Room")
+    show_player_info(player_info_arg)
+
+    print("Glowing pink crystals sparkle all around you.")
+    print("Do you touch the largest crystal or flee?")
+
+    action = input("[touch | flee] > ").strip().lower()
+
+    if action == "touch":
+        print("Warm light flows through your body. You feel stronger.")
+        return player_info_arg
+    elif "flee" in action:
+        return "flee"
+    else:
+
+        you_died("A sharp crystal shard flies toward you")
+
+def yellow_peace_room(player_info_arg):
+"""The Yellow Peace Room: healing and collecting yellow stones."""
+
+     print("\nYou have entered the Yellow Peace Room.")
+     print("A calm yellow light fills the room.")
+  
+   # Update player state
+   player_info_arg["location"] = "Yellow Peace Room"
+
+   healing = 20
+   player_info_arg["health"] += healing
+  print(f"You feel peaceful and gain {healing} health.")
+
+   # Add yellow stone to inventory
+   yellow_stone = "Yellow Stone"
+ if yellow_stone not in player_info_arg["inventory"]:
+    player_info_arg["inventory"].append(yellow_stone)
+    print("You found a Yellow Stone! It can protect you from traps.")
+
+  player_info_arg["choices"].append("Yellow Peace Room")
+
+  # Show player info
+ show_player_info(player_info_arg)
+
+    print("\nA trail of stones leads toward a bright yellow light.")
+    print("But there may be traps along the way.")
+  
+  action = input("Choose 'trap' or 'milestone': ").strip().lower()
+
+  if action == "trap":
+  if yellow_stone in player_info_arg["inventory"]:
+   print("You give one Yellow Stone to escape the trap.")
+   player_info_arg["inventory"].remove(yellow_stone)
+ else:
+    print("You had no Yellow Stones to protect yourself!")
+      you_died("The trap was too powerful")
+
+   elif action == "milestone":
+     print("You safely reach the next milestone and collect more stones.")
+      
+  # Count yellow stones
+   stone_count = player_info_arg["inventory"].count(yellow_stone)
+ 
+  if stone_count >= 10:
+   you_won("You collected 10 Yellow Stones and restored full health!")
+
+ else:
+   print("You hesitated too long and must go back.")
+  return "flee"
+ 
+   return player_info_arg
 
 # ===========================================================================
 # CONTROL FUNCTIONS

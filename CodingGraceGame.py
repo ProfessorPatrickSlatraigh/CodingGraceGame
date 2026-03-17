@@ -405,8 +405,64 @@ def green_magic_room(player_info_arg):
     print("Prepare yourself to play a magic game of Rock, Paper, Scissors.")
     print("If you win, you will receive a gold coin.")
     print("If you do not win, you will return to the start of the game.\n")
-#room 2 escape room
-def orange_escape_room(player_info_arg):
+
+    # --- Update player state ---
+    player_info_arg["location"] = "Green Room"
+
+    special_item = "Emerald Amulet"
+    if special_item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(special_item)
+        print(f"You found a {special_item} and added it to your inventory!")
+
+    player_info_arg["choices"].append("Green Room")
+    
+    show_player_info(player_info_arg)
+    
+    return player_info_arg
+
+def black_void_of_shadows_room(player_info_arg):
+    """The Black Room: A high-stakes void where the player gambles with shadows."""
+    
+    print("\nYou have entered the Black Room.")
+
+    player_info_arg["location"] = "Black Room"
+    
+    damage_or_healing = -10 
+    player_info_arg["health"] += damage_or_healing
+    
+    item = "Obsidian Key"
+    if item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(item)
+        print(f"The darkness crystallizes in your hand... You found a {item}!")
+
+    player_info_arg["choices"].append("Black Room")
+
+    show_player_info(player_info_arg)
+
+    print("\nYou are surrounded by a swirling, sentient darkness.")
+    print("A voice whispers: 'To leave, you must offer a spark of life or embrace the end.'")
+    print("Options: [ gamble | flee ]")
+    
+    action = input("> ").strip().lower()
+
+    if "gamble" in action:
+        outcome = random.choice(["win", "die"])
+        if outcome == "win":
+            you_won("You tamed the shadows and became the Void Sovereign")
+        else:
+            you_died("The shadows grew hungry and consumed your light")
+            
+    elif "flee" in action:
+        print("You scramble back toward the light of the hallway!")
+        return "flee"
+    
+    else:
+        print("Indecision is dangerous here. The shadows push you back out.")
+        return "flee"
+
+    return player_info_arg
+  
+ def orange_escape_room(player_info_arg):
     """
     Room Author 2's room: The Orange Escape Room
     """
@@ -541,11 +597,6 @@ def orange_escape_room(player_info_arg):
     
     player_info_arg["choices"].append(room_name)
     
-    show_player_info(player_info_arg)
-    
-    return player_info_arg
-
-
 # ===========================================================================
 # CONTROL FUNCTIONS
 # ===========================================================================
@@ -607,9 +658,9 @@ def start_new_adventure(player_info_arg):
     while True:
         print_new_dungeon()
         print("You enter a room, and you see a red door to your left "
-              "and blue and green doors to your right.")
+              "blue and green doors to your right, and a black and orange door straight ahead")
         door_picked = input("Do you pick the red door, blue door, "
-                            "or green door? > ")
+                            "or green door, or black door? > ")
 
         # We compare only the first few characters so that inputs like
         # "red door", "blue", or "green one" all work.
@@ -621,8 +672,12 @@ def start_new_adventure(player_info_arg):
             room_result = blissful_ignorance_of_illusion_room(player_info_arg)
         elif door.startswith("green"):
             room_result = green_magic_room(player_info_arg)
+        elif door.startswith("black"):
+            room_result = black_void_of_shadows_room(player_info_arg)
+        elif door.startswith("orange"): 
+            room_result = orange_escape_room(player_info_arg)
         else:
-            print("Sorry, it's either 'red', 'blue', or 'green' as the "
+            print("Sorry, it's either 'red', 'blue','green','black', or 'orange' as the "
                   "answer. You're the weakest link, goodbye!")
             # Continue the loop so the player can try again.
             continue

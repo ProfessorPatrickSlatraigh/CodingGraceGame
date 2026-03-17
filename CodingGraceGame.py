@@ -462,7 +462,7 @@ def black_void_of_shadows_room(player_info_arg):
 
     return player_info_arg
   
- def orange_escape_room(player_info_arg):
+def orange_escape_room(player_info_arg):
     """
     Room Author 2's room: The Orange Escape Room
     """

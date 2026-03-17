@@ -554,7 +554,7 @@ def main(player_info_main):
     # Returning the dictionary lets the caller at the bottom of the script
     # capture the final state (e.g., for testing or post-game display).
     return player_info_main
-#room 1 
+#Room 1 
 def blue_cavern_room(player_health, inventory):
     """
     Room Author 1's room: The Blue Cavern

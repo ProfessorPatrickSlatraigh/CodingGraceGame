@@ -405,7 +405,7 @@ def green_magic_room(player_info_arg):
     print("Prepare yourself to play a magic game of Rock, Paper, Scissors.")
     print("If you win, you will receive a gold coin.")
     print("If you do not win, you will return to the start of the game.\n")
-#room 2
+#room 2 escape room
 def orange_escape_room(player_health, inventory):
     """
     Room Author 2's room: The Orange Escape Room

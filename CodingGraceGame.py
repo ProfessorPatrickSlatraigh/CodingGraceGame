@@ -660,7 +660,7 @@ def start_new_adventure(player_info_arg):
         print("You enter a room, and you see a red door to your left "
               "blue and green doors to your right, and a black and orange door straight ahead")
         door_picked = input("Do you pick the red door, blue door, "
-                            "or green door, or black door? > ")
+                            "or green door, black door, or orange door? > ")
 
         # We compare only the first few characters so that inputs like
         # "red door", "blue", or "green one" all work.

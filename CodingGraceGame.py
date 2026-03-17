@@ -596,6 +596,58 @@ def orange_escape_room(player_info_arg):
             you_died("The effort of forcing the door open was too much")
     
     player_info_arg["choices"].append(room_name)
+
+def pink_cavern(player_info_arg):
+    """
+    Room Author 1's room: The Pink Cavern
+    """
+    print("\n=== The Pink Cavern ===")
+    print("You enter a glowing pink cavern. Crystals line the walls,")
+    print("casting an eerie light throughout the space.")
+    print("A cool mist swirls around your feet.")
+
+    player_info_arg["location"] = "Pink Cavern"
+    player_info_arg["choices"].append("Pink Cavern")
+
+    # Check if player has required item from previous room
+    if "torch" not in player_info_arg["inventory"]:
+        print("\nWithout a torch, you stumble in the dim light.")
+        player_info_arg["health"] -= 10
+        print("You lose 10 health! Current health:", player_info_arg["health"])
+
+    # Present a choice
+    print("\nIn the center of the cavern, you see two paths:")
+    print("1. Take the crystal bridge across the underground lake")
+    print("2. Crawl through the narrow tunnel on the left")
+
+    choice = input("What do you do? (enter 1 or 2): ")
+
+    if choice == "1":
+        print("\nYou carefully cross the crystal bridge.")
+        print("It holds your weight, and you spot a shimmering object.")
+        if "crystal_shard" not in player_info_arg["inventory"]:
+            player_info_arg["inventory"].append("crystal_shard")
+            print("You found a Crystal Shard! Added to inventory.")
+        player_info_arg["health"] += 5
+        print("The beauty refreshes you: +5 health!")
+
+    elif choice == "2":
+        print("\nYou crawl through the narrow tunnel.")
+        print("It's tight, but you make it through.")
+        print("However, the rough rocks scrape your arms.")
+        player_info_arg["health"] -= 5
+        print("You lose 5 health from the scratches!")
+
+    else:
+        print("\nInvalid choice! You hesitate too long.")
+        print("The mist thickens and you breathe it in.")
+        player_info_arg["health"] -= 3
+        print("You lose 3 health from the toxic mist!")
+
+    print("\nYou exit the Pink Cavern, ready for the next challenge.")
+    show_player_info(player_info_arg)
+
+    return player_info_arg
     
 # ===========================================================================
 # CONTROL FUNCTIONS
@@ -658,9 +710,9 @@ def start_new_adventure(player_info_arg):
     while True:
         print_new_dungeon()
         print("You enter a room, and you see a red door to your left "
-              "blue and green doors to your right, and a black and orange door straight ahead")
+              "blue and green doors to your right, and a black, orange, and pink door straight ahead")
         door_picked = input("Do you pick the red door, blue door, "
-                            "or green door, black door, or orange door? > ")
+                            "or green door, black door, orange door, or pink door? > ")
 
         # We compare only the first few characters so that inputs like
         # "red door", "blue", or "green one" all work.
@@ -676,8 +728,10 @@ def start_new_adventure(player_info_arg):
             room_result = black_void_of_shadows_room(player_info_arg)
         elif door.startswith("orange"): 
             room_result = orange_escape_room(player_info_arg)
+        elif door.startswith("pink"):
+            room_result = pink_cavern(player_info_arg)
         else:
-            print("Sorry, it's either 'red', 'blue','green','black', or 'orange' as the "
+            print("Sorry, it's either 'red', 'blue','green','black','orange', and pink as the "
                   "answer. You're the weakest link, goodbye!")
             # Continue the loop so the player can try again.
             continue
@@ -714,7 +768,6 @@ def main(player_info_main):
     # Returning the dictionary lets the caller at the bottom of the script
     # capture the final state (e.g., for testing or post-game display).
     return player_info_main
-
 
 # ===========================================================================
 # ASCII ART FUNCTIONS

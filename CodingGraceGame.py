@@ -415,32 +415,240 @@ def green_magic_room(player_info_arg):
         print(f"You found a {special_item} and added it to your inventory!")
 
     player_info_arg["choices"].append("Green Room")
+    
+    show_player_info(player_info_arg)
+    
+    return player_info_arg
+
+def black_void_of_shadows_room(player_info_arg):
+    """The Black Room: A high-stakes void where the player gambles with shadows."""
+    
+    print("\nYou have entered the Black Room.")
+
+    player_info_arg["location"] = "Black Room"
+    
+    damage_or_healing = -10 
+    player_info_arg["health"] += damage_or_healing
+    
+    item = "Obsidian Key"
+    if item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(item)
+        print(f"The darkness crystallizes in your hand... You found a {item}!")
+
+    player_info_arg["choices"].append("Black Room")
+
     show_player_info(player_info_arg)
 
-    # --- Play RPS until the result is not a tie ---
-    # We initialize result to "tie" so the while-loop runs at least once.
-    result = "tie"
-    while result == "tie":
-        # Weighted probabilities: [Rock=0.3, Paper=0.4, Scissors=0.3]
-        _label, _choice, result = rps([0.3, 0.4, 0.3])
+    print("\nYou are surrounded by a swirling, sentient darkness.")
+    print("A voice whispers: 'To leave, you must offer a spark of life or embrace the end.'")
+    print("Options: [ gamble | flee ]")
+    
+    action = input("> ").strip().lower()
 
-        if result == "tie":
-            print("You tied and can play Rock, Paper, Scissors again.\n")
-
-        elif result in ("exit", "invalid"):
-            # The player declined to play or entered invalid input.
-            # Treat this the same as a loss: return to the adventure loop.
-            print("The magician frowns. You must try again later.\n")
-            return "flee"
-
-    if result == "win":
-        you_won("The magician gave you a gold coin. Congratulations!")
+    if "gamble" in action:
+        outcome = random.choice(["win", "die"])
+        if outcome == "win":
+            you_won("You tamed the shadows and became the Void Sovereign")
+        else:
+            you_died("The shadows grew hungry and consumed your light")
+            
+    elif "flee" in action:
+        print("You scramble back toward the light of the hallway!")
+        return "flee"
+    
     else:
-        # The player lost — return to the adventure loop.
-        print("The magician waves his hand and you are whisked away...\n")
+        print("Indecision is dangerous here. The shadows push you back out.")
         return "flee"
 
+    return player_info_arg
+  
+def orange_escape_room(player_info_arg):
+    """
+    Room Author 2's room: The Orange Escape Room
+    """
+    print("\n=== The Orange Escape Room ===")
+    print("You find yourself trapped in a room painted entirely orange.")
+    print("Orange walls, orange furniture, orange lights...")
+    print("The door is locked and you need to find a way out!")
+    
+    room_name = "Orange Escape Room"
+    player_info_arg["location"] = room_name
+    
+    # Check if player has item from previous room (Crystal Mirror from Blue Room)
+    has_crystal = "Crystal Mirror" in player_info_arg["inventory"]
+    
+    if has_crystal:
+        print("\nThe Crystal Mirror glows with an orange tint!")
+        print("It reveals hidden writing on the wall that others can't see.")
+        print("The writing shows the first digit of the escape code: 4")
+    else:
+        print("\nThe overwhelming orange color is disorienting!")
+        player_info_arg["health"] -= 5
+        # Ensure health stays within 0-200 range
+        player_info_arg["health"] = max(0, min(200, player_info_arg["health"]))
+        print("You lose 5 health from the sensory overload!")
+    
+    # Present escape choices
+    print("\nYou spot three orange objects that might help you escape:")
+    print("1. Inspect the orange painting on the wall")
+    print("2. Open the orange cabinet in the corner")
+    print("3. Examine the orange rug on the floor")
+    
+    choice = input("What do you investigate? (enter 1, 2, or 3): ")
+    
+    escape_code = ""
+    code_found = False
+    
+    if choice == "1":
+        print("\nYou look closely at the orange painting.")
+        print("It's an abstract piece with strange symbols.")
+        if has_crystal:
+            print("The Crystal Mirror helps you decipher the symbols!")
+            print("You find the second escape code number: 7")
+            escape_code = "47"
+            code_found = True
+        else:
+            print("Without any tool, the symbols remain a mystery.")
+            print("You feel frustrated and lose focus.")
+            player_info_arg["health"] -= 3
+            player_info_arg["health"] = max(0, min(200, player_info_arg["health"]))
+            print("You lose 3 health!")
+            
+    elif choice == "2":
+        print("\nYou open the orange cabinet.")
+        if has_crystal:
+            print("Inside, you find a note with the third code number: 2")
+            print("Combined with what you already know, the code is 472?")
+            
+            key_item = "Orange Key"
+            if key_item not in player_info_arg["inventory"]:
+                player_info_arg["inventory"].append(key_item)
+                print("You also found an Orange Key! Added to inventory.")
+            
+            escape_code = "472"
+            code_found = True
+        else:
+            print("The cabinet is empty except for orange dust.")
+            print("You sneeze from the dust and lose balance.")
+            player_info_arg["health"] -= 3
+            player_info_arg["health"] = max(0, min(200, player_info_arg["health"]))
+            print("You lose 3 health!")
+            
+    elif choice == "3":
+        print("\nYou lift the orange rug.")
+        print("There's a trapdoor underneath with a keypad!")
+        if has_crystal:
+            print("The Crystal Mirror illuminates faded numbers on the keypad.")
+            print("You can see the last digit is 2")
+            escape_code = "472"
+            code_found = True
+        else:
+            print("The keypad requires a 3-digit code.")
+            print("Without any clues, you're stuck.")
+            player_info_arg["health"] -= 3
+            player_info_arg["health"] = max(0, min(200, player_info_arg["health"]))
+            print("You lose 3 health from frustration!")
+            
+    else:
+        print("\nInvalid choice! You stumble around the orange room.")
+        print("You bump into furniture and hurt yourself.")
+        player_info_arg["health"] -= 10
+        player_info_arg["health"] = max(0, min(200, player_info_arg["health"]))
+        print("You lose 10 health!")
+    
+    # Attempt escape if code found
+    if code_found:
+        print(f"\nYou think the code might be {escape_code}.")
+        attempt = input("Enter the 3-digit code to escape: ")
+        
+        if attempt == escape_code:
+            print("\nCORRECT! The door clicks open!")
+            print("You escape the Orange Room successfully!")
+            player_info_arg["health"] += 20
+            player_info_arg["health"] = max(0, min(200, player_info_arg["health"]))
+            print("The relief gives you +20 health!")
+            
+            if "Orange Key" in player_info_arg["inventory"]:
+                gem_item = "Orange Gem"
+                if gem_item not in player_info_arg["inventory"]:
+                    player_info_arg["inventory"].append(gem_item)
+                    print("You found an Orange Gem! Added to inventory.")
+        else:
+            print("\nWRONG CODE! An alarm sounds!")
+            print("Orange gas fills the room!")
+            player_info_arg["health"] -= 15
+            player_info_arg["health"] = max(0, min(200, player_info_arg["health"]))
+            print("You lose 15 health from the gas!")
+            
+            # Check if player died
+            if player_info_arg["health"] <= 0:
+                you_died("The orange gas was too much for you to handle")
+    else:
+        print("\nYou couldn't find the escape code.")
+        print("You have no choice but to bash the door down!")
+        player_info_arg["health"] -= 20
+        player_info_arg["health"] = max(0, min(200, player_info_arg["health"]))
+        print("You lose 20 health forcing the door open!")
+        print("You escape, but barely.")
+        
+        # Check if player died
+        if player_info_arg["health"] <= 0:
+            you_died("The effort of forcing the door open was too much")
+    
+    player_info_arg["choices"].append(room_name)
 
+def pink_cavern(player_info_arg):
+    """
+    Room Author 1's room: The Pink Cavern
+    """
+    print("\n=== The Pink Cavern ===")
+    print("You enter a glowing pink cavern. Crystals line the walls,")
+    print("casting an eerie light throughout the space.")
+    print("A cool mist swirls around your feet.")
+
+    player_info_arg["location"] = "Pink Cavern"
+    player_info_arg["choices"].append("Pink Cavern")
+
+    # Check if player has required item from previous room
+    if "torch" not in player_info_arg["inventory"]:
+        print("\nWithout a torch, you stumble in the dim light.")
+        player_info_arg["health"] -= 10
+        print("You lose 10 health! Current health:", player_info_arg["health"])
+
+    # Present a choice
+    print("\nIn the center of the cavern, you see two paths:")
+    print("1. Take the crystal bridge across the underground lake")
+    print("2. Crawl through the narrow tunnel on the left")
+
+    choice = input("What do you do? (enter 1 or 2): ")
+
+    if choice == "1":
+        print("\nYou carefully cross the crystal bridge.")
+        print("It holds your weight, and you spot a shimmering object.")
+        if "crystal_shard" not in player_info_arg["inventory"]:
+            player_info_arg["inventory"].append("crystal_shard")
+            print("You found a Crystal Shard! Added to inventory.")
+        player_info_arg["health"] += 5
+        print("The beauty refreshes you: +5 health!")
+
+    elif choice == "2":
+        print("\nYou crawl through the narrow tunnel.")
+        print("It's tight, but you make it through.")
+        print("However, the rough rocks scrape your arms.")
+        player_info_arg["health"] -= 5
+        print("You lose 5 health from the scratches!")
+
+    else:
+        print("\nInvalid choice! You hesitate too long.")
+        print("The mist thickens and you breathe it in.")
+        player_info_arg["health"] -= 3
+        print("You lose 3 health from the toxic mist!")
+
+    print("\nYou exit the Pink Cavern, ready for the next challenge.")
+    show_player_info(player_info_arg)
+
+    return player_info_arg
+    
 # ===========================================================================
 # CONTROL FUNCTIONS
 # ===========================================================================
@@ -502,9 +710,9 @@ def start_new_adventure(player_info_arg):
     while True:
         print_new_dungeon()
         print("You enter a room, and you see a red door to your left "
-              "and blue and green doors to your right.")
+              "blue and green doors to your right, and a black, orange, and pink door straight ahead")
         door_picked = input("Do you pick the red door, blue door, "
-                            "or green door? > ")
+                            "or green door, black door, orange door, or pink door? > ")
 
         # We compare only the first few characters so that inputs like
         # "red door", "blue", or "green one" all work.
@@ -516,8 +724,14 @@ def start_new_adventure(player_info_arg):
             room_result = blissful_ignorance_of_illusion_room(player_info_arg)
         elif door.startswith("green"):
             room_result = green_magic_room(player_info_arg)
+        elif door.startswith("black"):
+            room_result = black_void_of_shadows_room(player_info_arg)
+        elif door.startswith("orange"): 
+            room_result = orange_escape_room(player_info_arg)
+        elif door.startswith("pink"):
+            room_result = pink_cavern(player_info_arg)
         else:
-            print("Sorry, it's either 'red', 'blue', or 'green' as the "
+            print("Sorry, it's either 'red', 'blue','green','black','orange', and pink as the "
                   "answer. You're the weakest link, goodbye!")
             # Continue the loop so the player can try again.
             continue
@@ -554,55 +768,6 @@ def main(player_info_main):
     # Returning the dictionary lets the caller at the bottom of the script
     # capture the final state (e.g., for testing or post-game display).
     return player_info_main
-#Room 1 
-def blue_cavern_room(player_health, inventory):
-    """
-    Room Author 1's room: The Blue Cavern
-    """
-    print("\n=== The Blue Cavern ===")
-    print("You enter a glowing blue cavern. Crystals line the walls,")
-    print("casting an eerie light throughout the space.")
-    print("A cool mist swirls around your feet.")
-    
-    # Check if player has required item from previous room
-    if "torch" not in inventory:
-        print("\nWithout a torch, you stumble in the dim light.")
-        player_health -= 10
-        print("You lose 10 health! Current health:", player_health)
-    
-    # Present a choice
-    print("\nIn the center of the cavern, you see two paths:")
-    print("1. Take the crystal bridge across the underground lake")
-    print("2. Crawl through the narrow tunnel on the left")
-    
-    choice = input("What do you do? (enter 1 or 2): ")
-    
-    if choice == "1":
-        print("\nYou carefully cross the crystal bridge.")
-        print("It holds your weight, and you spot a shimmering object.")
-        inventory.append("crystal_shard")
-        print("You found a Crystal Shard! Added to inventory.")
-        player_health += 5  # Small health boost from the beautiful sight
-        print("The beauty refreshes you: +5 health!")
-        
-    elif choice == "2":
-        print("\nYou crawl through the narrow tunnel.")
-        print("It's tight, but you make it through.")
-        print("However, the rough rocks scrape your arms.")
-        player_health -= 5
-        print("You lose 5 health from the scratches!")
-        
-    else:
-        print("\nInvalid choice! You hesitate too long.")
-        print("The mist thickens and you breathe it in.")
-        player_health -= 3
-        print("You lose 3 health from the toxic mist!")
-    
-    print("\nYou exit the Blue Cavern, ready for the next challenge.")
-    print(f"Current health: {player_health}")
-    print(f"Inventory: {inventory}")
-    
-    return player_health, inventory
 
 # ===========================================================================
 # ASCII ART FUNCTIONS

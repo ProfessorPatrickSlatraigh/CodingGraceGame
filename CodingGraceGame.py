@@ -393,6 +393,7 @@ def painful_truth_of_reality_room(player_info_arg):
         you_died("You died. Well, that was tasty!")
 
 
+
 def green_magic_room(player_info_arg):
     """The Green Room: play Rock, Paper, Scissors against a magician.
 
@@ -480,55 +481,133 @@ def get_player_name(player_info_arg):
 
     return player_info_arg
 
+def gold_gauntlet_room(player_info_arg):
+
+    print("\n=== THE GOLD ROOM ===")
+    print("You step into a dark room. The door slams shut.")
+    print("A loud voice echoes: 'WELCOME TO YOUR NIGHTMARE.'")
+    print("Sharp object begin getting thrown at you.")
+    print("\nDo you: [duck | run | stand still]")
+
+    player_info_arg["location"] = "Gold Room"
+    player_info_arg["health"] -= 20
+
+    item = "Gold Shield"
+    if item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(item)
+        print("Amidst the chaos, you find an iron Shield hidden in the room!")
+
+    player_info_arg["choices"].append("Gold Room")
+
+    show_player_info(player_info_arg)
+
+    action = input("> ").strip().lower()
+
+    if action == "duck":
+        you_won("You duck just in time! The weapons just barely miss you. "
+                "A hidden trap door opens in the floor, you crawl to freedom!")
+    elif action == "run":
+        you_died("You run forward and immediately get hit by a laser!" 
+                 "The dangerous room claims another victim.")
+    elif action == "freeze":
+        you_died("You freeze in panic. The blades find you instantly. "
+                 "You have no where to run.")
+    elif "flee" in action:
+        return "flee"
+    else:
+        you_died("Hesitation is death. The gauntlet shows no mercy.")
+        
+def ash_corridor_room(player_info_arg):
+
+    print("\n=== THE ASH ROOM ===")
+    print("You enter a mysterious room full of ash and darkness.")
+    print("Three identical doors stand in front of you.")
+    print("You don't see it, but can feel that there is someting waiting for you behind those doors.")
+    print("Only one door is safe. The others lead to... ?.")
+    print("\nWhich door do you choose? [left | center | right | flee]")
+
+    player_info_arg["location"] = "Ash Room"
+    player_info_arg["health"] -= 0
+
+    item = "Flashlight"
+    if item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(item)
+        print("You find a flashlight half-buried in the floor. You pocket it.")
+
+    player_info_arg["choices"].append("Ash Room")
+
+    show_player_info(player_info_arg)
+
+    SAFE_DOOR = "center"
+
+    direction = input("> ").strip().lower()
+
+    if direction == SAFE_DOOR:
+        print("The center door swings open silently. All you see a bright light.")
+        print("You walk through into who knows what. You made it.")
+        return player_info_arg
+    elif "flee" in direction:
+        return "flee"
+    elif direction in ["left", "right"]:
+        you_died("The door flies open. A dark shodow figure launches at you. You have no chance to react.")
+    else:
+        you_died("You wander aimlessly through the ash and smoked filled room. The walls collapse onto you.")\
+
+    def purple_room(player_info_arg):
+
+     print("\n=== PURPLE ROOM ===")
+    print("You enter a mysterious purple chamber.")
+
+    # Update player state
+    player_info_arg["location"] = "Purple Room"
+
+    item = "Purple Orb"
+    if item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(item)
+        print("You found a Purple Orb!")
+
+    player_info_arg["choices"].append("Purple Room")
+
+    show_player_info(player_info_arg)
+
+    move = input("> ").lower()
+
+    if "flee" in move:
+        return "flee"
+    else:
+        you_died("The purple magic overwhelms you.")
+
+
+
+
 
 def start_new_adventure(player_info_arg):
-    """Presents the three-door choice and routes to the selected room.
-
-    A while-loop drives the game flow: each iteration shows the dungeon,
-    asks the player to pick a door, and dispatches to the corresponding
-    room function.  If the room returns the string "flee", the loop
-    continues and the doors are presented again.  If the room completes
-    normally (or raises GameOver), the loop ends.
-
-    Using a loop rather than recursion is important here.  If each flee
-    called start_new_adventure() again, every cycle would add a new frame
-    to the call stack, and after enough cycles Python would raise a
-    RecursionError.
-
-    Args:
-        player_info_arg: The player state dictionary.
-    """
-
+    """Presents the six-door choice and routes to the selected room."""
     while True:
         print_new_dungeon()
-        print("You enter a room, and you see a red door to your left "
-              "and blue and green doors to your right.")
-        door_picked = input("Do you pick the red door, blue door, "
-                            "or green door? > ")
-
-        # We compare only the first few characters so that inputs like
-        # "red door", "blue", or "green one" all work.
+        print("You see six doors: red, blue, green, gold, ash, and purple.")
+        door_picked = input("Which door do you choose? > ")
         door = door_picked.strip().lower()
-
-        if door.startswith("red"):
+        # Original three rooms
+        if door.startswith('red'):
             room_result = painful_truth_of_reality_room(player_info_arg)
-        elif door.startswith("blue"):
+        elif door.startswith('blue'):
             room_result = blissful_ignorance_of_illusion_room(player_info_arg)
-        elif door.startswith("green"):
+        elif door.startswith('green'):
             room_result = green_magic_room(player_info_arg)
+        # New rooms
+        elif door.startswith('gold'):
+            room_result = gold_gauntlet_room(player_info_arg)
+        elif door.startswith('ash'):
+            room_result = ash_corridor_room(player_info_arg)
+        elif door.startswith('purple'):
+            room_result = purple_room(player_info_arg)
         else:
-            print("Sorry, it's either 'red', 'blue', or 'green' as the "
-                  "answer. You're the weakest link, goodbye!")
-            # Continue the loop so the player can try again.
+            print('Please enter one of the six door names.')
             continue
-
-        # If the room returned "flee", we loop back to the door choice.
-        # If it returned normally (Blue Room after the guard), we break out.
-        if room_result != "flee":
+        if room_result != 'flee':
             break
-
     return player_info_arg
-
 
 def main(player_info_main):
     """Main entry point: greets the player, runs the adventure, says goodbye.

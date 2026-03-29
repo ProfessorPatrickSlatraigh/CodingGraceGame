@@ -443,6 +443,64 @@ def green_magic_room(player_info_arg):
 
 # ===========================================================================
 # CONTROL FUNCTIONS
+
+def purple_room(player_info_arg):
+    print("\nYou entered the Purple Room.")
+
+    player_info_arg["location"] = "Purple Room"
+    player_info_arg["health"] = player_info_arg["health"] + 10
+    player_info_arg["choices"].append("Purple Room")
+
+    show_player_info(player_info_arg)
+
+    choice = input("Type explore or flee: ").lower()
+
+    if choice == "explore":
+        print("You found a peaceful crystal cave.")
+        return player_info_arg
+    elif choice == "flee":
+        return "flee"
+    else:
+        you_died("You touched a dangerous crystal")
+
+
+def black_room(player_info_arg):
+    print("\nYou entered the Black Room.")
+
+    player_info_arg["location"] = "Black Room"
+    player_info_arg["health"] = player_info_arg["health"] - 15
+    player_info_arg["choices"].append("Black Room")
+
+    show_player_info(player_info_arg)
+
+    choice = input("Type candle or flee: ").lower()
+
+    if choice == "candle":
+        print("You light the candle and find the way out.")
+        return player_info_arg
+    elif choice == "flee":
+        return "flee"
+    else:
+        you_died("A shadow monster got you")
+
+
+def gold_room(player_info_arg):
+    print("\nYou entered the Gold Room.")
+
+    player_info_arg["location"] = "Gold Room"
+    player_info_arg["health"] = player_info_arg["health"] + 5
+    player_info_arg["choices"].append("Gold Room")
+
+    show_player_info(player_info_arg)
+
+    answer = input("What has keys but can't open locks? ").lower()
+
+    if answer == "piano":
+        you_won("You solved the riddle")
+    elif answer == "flee":
+        return "flee"
+    else:
+        you_died("Wrong answer")
 # ===========================================================================
 
 def get_player_name(player_info_arg):
@@ -501,10 +559,8 @@ def start_new_adventure(player_info_arg):
 
     while True:
         print_new_dungeon()
-        print("You enter a room, and you see a red door to your left "
-              "and blue and green doors to your right.")
-        door_picked = input("Do you pick the red door, blue door, "
-                            "or green door? > ")
+        print("You see six doors: red, blue, green, purple, black, and gold.")
+        door_picked =input("Which door do you choose? > ")
 
         # We compare only the first few characters so that inputs like
         # "red door", "blue", or "green one" all work.
@@ -516,9 +572,14 @@ def start_new_adventure(player_info_arg):
             room_result = blissful_ignorance_of_illusion_room(player_info_arg)
         elif door.startswith("green"):
             room_result = green_magic_room(player_info_arg)
+        elif door.startswith("purple"):
+            room_result = purple_room(player_info_arg)
+        elif door.startswith("black"):
+            room_result = black_room(player_info_arg)
+        elif door.startswith("gold"):
+            room_result = gold_room(player_info_arg)
         else:
-            print("Sorry, it's either 'red', 'blue', or 'green' as the "
-                  "answer. You're the weakest link, goodbye!")
+            print("Please choose red, blue, green, purple, black, or gold.")
             # Continue the loop so the player can try again.
             continue
 

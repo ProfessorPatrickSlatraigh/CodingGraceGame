@@ -441,10 +441,230 @@ def green_magic_room(player_info_arg):
         return "flee"
 
 
+def purple_shadow_realm_room(player_info_arg): # CONTRACT ITEM 1
+    """The Purple Room: Roll a dice to determine your fate."""
+
+    # ASCII art
+    print_ghost()
+    print("\nYou have entered the Purple Room.")
+
+    # Update player state (CONTRACT ITEM 2)
+    player_info_arg["location"] = "Purple Room"
+
+    player_info_arg["choices"].append("Purple Room") #CONTRACT ITEM 5
+
+    # Room narrative and interaction
+    print("A ghost appears in front of you holding two die.")
+    print("'Roll higher than me and gain health points. Roll lower and lose health points.'")
+
+    player_roll = random.randint(1,6)
+    ghost_roll = random.randint(1,6)
+
+    print(f"You rolled: {player_roll}")
+    print(f"The ghost rolled: {ghost_roll}")
+
+    if player_roll > ghost_roll:
+        damage_or_healing = player_roll
+        player_info_arg["health"] += damage_or_healing #CONTRACT ITEM 3
+        player_info_arg["health"] = min(200, player_info_arg["health"])
+        print(f"You win! You gain {damage_or_healing} HP.")
+
+    elif player_roll < ghost_roll:
+        damage_or_healing = ghost_roll
+        player_info_arg["health"] -= damage_or_healing
+        player_info_arg["health"] = min(1, player_info_arg["health"])
+        print(f"You lose! You lose {damage_or_healing} HP.")
+    
+    else:
+        damage_or_healing = ghost_roll
+        player_info_arg["health"] += damage_or_healing
+        player_info_arg["health"] = min(200, player_info_arg["health"])
+        print(f"It's a tie! The ghost is a friendly one and decides to heal you. You gain {damage_or_healing} HP.")
+
+    # Display current state
+    show_player_info(player_info_arg) #CONTRACT ITEM 6
+    return player_info_arg #CONTRACT ITEM 7
+
+def pink_floral_hall_room(player_info_arg): #CONTRACT ITEM 1
+    """The Floral Hall: A Bush Maze filled with water beneath, with a boat to navigate through the corridor."""
+
+    # Call an ASCII art function here
+    print("\nYou have entered the Pink Floral Room.")
+    print_flowers()
+
+    # --- Update player state 
+    player_info_arg["location"] = "Pink Room" #CONTRACT ITEM 2
+
+    player_info_arg["choices"].append("Pink Room") #CONTRACT ITEM 5
+
+    # --- Room narrative and interaction ---
+    print("\n--- The Pink Floral Hall ---")
+    print("The air is sweet but cold. Beneath a canopy of glowing pink tulips,")
+    print("a shallow canal winds through a dense hedge maze.")
+
+    # The Maze
+    print("\n--- The Maze or The Alleyway ---")
+    while True:
+      print("\nChoices: [Boat] through the water maze | Enter the [Alleyway]")
+      print("Enter a choice: ", end="")
+      action = input(" > ").lower()
+
+      if "boat" in action:
+            print("You navigated the boat through the floral hedges of the maze walls.")
+            if "Floral Key" not in player_info_arg["inventory"]:
+                print("You spot something sparkly underwater... You stick your hand in and found the Floral Key!")
+                player_info_arg["inventory"].append("Floral Key") #CONTRACT ITEM 4
+                print("The key is now in your inventory!")
+            if player_info_arg["health"] < 100: #CONTRACT ITEM 3
+              player_info_arg["health"] += 10
+              print("The floral scent surrounds you. You gain 10 HP!")
+
+            print("You reach a massive iron gate at the end of the bush water maze.")
+
+            # Choices for the gate
+            gate_choice = input("Should you try to open the gate? (yes/no) > ").lower()
+            if "y" in gate_choice and "Floral Key" in player_info_arg["inventory"]:
+                print("The Floral Key turns smoothly. The gate creeks open to another room!")
+                return player_info_arg #CONTRACT ITEM 7 
+            else:
+                print("The gate is locked. You should go back.")
+                choice = input("Type [flee] to go back > ").lower()
+                if "flee" in choice:
+                    continue
+                if "flee" not in choice:
+                    print("Invalid choice. Please type 'flee'.")
+                    continue
+                return "flee" #CONTRACT ITEM 7
+
+      elif "alleyway" in action:
+            print("The alleyway is pitch black. You feel eyes watching you...")
+            # Health penalty is given
+            player_info_arg["health"] -= 30 #CONTRACT ITEM 3
+            print("A shadowy figure strikes you out of nowhere! You lost 30 HP.")
+            if player_info_arg["health"] <= 0: 
+                return you_died("The shadows claimed you.") # CONTRACT ITEM 8
+            else:
+                show_player_info(player_info_arg)
+                print("You should continue your journey forward.")
+                return player_info_arg #CONTRACT ITEM 7
+
+      else:
+        invalid_choice = True
+        if invalid_choice == True: 
+          print("Invalid choice. Please choose 'boat' or 'alleyway'.")
+          invalid_choice = input("Do you want to try again? (yes/no) > ").lower()
+          if "y" in invalid_choice:
+            continue
+
+    # --- Display current state
+    show_player_info(player_info_arg) #CONTRACT ITEM 6
+    return player_info_arg #CONTRACT ITEM 7
+
+
+# CONTRACT item 1: accepts exactly one parameter named player_info_arg
+def yellow_lemon_farm_room(player_info_arg):
+    """Yellow Lemon Farm Room: a lemon farm with hidden threat."""
+
+    # Enter the room
+    print("\nYou have entered the Yellow Lemon Farm Room.")
+
+    # CONTRACT item 2: set location to the room's display name
+    player_info_arg["location"] = "Yellow Room"
+
+    # CONTRACT item 3: modify health and keep value between 0 and 200
+    player_info_arg["health"] = min(200, player_info_arg["health"] + 5)
+
+    # CONTRACT item 4: optionally append one item to inventory with duplicate check
+    item = "Seed Coin"
+    if item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(item)
+        print(f"You found a {item}!")
+
+    # CONTRACT item 5: append the room's display name to choices
+    player_info_arg["choices"].append("Yellow Room")
+
+    # CONTRACT item 6: call show_player_info(player_info_arg) exactly once after all state updates
+    show_player_info(player_info_arg)
+
+    print("You walk into a lemon farm.")
+    print("Yellow lemons hang from the trees.")
+    print("You notice a ladder and some water nearby.")
+    print("Choose ladder or water. You can also type flee.")
+
+    action = input("Enter a choice: > ").strip().lower()
+
+    if action == "ladder":
+      print("You climb the ladder and safely get through the lemon farm.")
+      return player_info_arg   # CONTRACT item 7: return player_info_arg
+
+    elif action == "water":
+      you_died("A crocodile jumps out of the water and eats you.") # CONTRACT item 8
+
+    elif action == "flee":
+      print("You leave the lemon farm.")
+      return "flee"   # CONTRACT item 7: return "flee"
+
+    else:
+      print("That is not a valid choice.")
+      return "flee"   # CONTRACT item 7: return "flee"
+
+# CONTRACT item 9: this room does not modify start_new_adventure(), main(),
+# any existing room function, or any global variables
+
+
+# CONTRACT item 1: accepts exactly one parameter named player_info_arg
+def white_crystal_boba_room(player_info_arg):
+    """White Room: a bright room with crystal boba."""
+
+    # Enter the room
+    print("\nYou have entered the White Room.")
+
+    # CONTRACT item 2: set location to the room's display name
+    player_info_arg["location"] = "White Room"
+
+    # CONTRACT item 3: modify health and keep value between 0 and 200
+    player_info_arg["health"] = min(200, player_info_arg["health"] + 5)
+
+    # CONTRACT item 4: optionally append one item to inventory with duplicate check
+    item = "Crystal Boba"
+    if item not in player_info_arg["inventory"]:
+        player_info_arg["inventory"].append(item)
+        print(f"You found a {item}!")
+
+    # CONTRACT item 5: append the room's display name to choices
+    player_info_arg["choices"].append("White Room")
+
+    # CONTRACT item 6: call show_player_info(player_info_arg) exactly once after all state updates
+    show_player_info(player_info_arg)
+
+    print("You see a cup of crystal boba on a table.")
+    print("Choose drink or leave. You can also type flee.")
+
+    action = input("Enter a choice: ").strip().lower()
+
+    if action == "drink":
+        print("The crystal boba tastes sweet.")
+        return player_info_arg   # CONTRACT item 7
+
+    elif action == "leave":
+        print("You leave the White Room.")
+        return player_info_arg   # CONTRACT item 7
+
+    elif action == "flee":
+        print("You run away from the room.")
+        return "flee"   # CONTRACT item 7
+
+    else:
+        print("That is not a valid choice.")
+        return "flee"   # CONTRACT item 7
+
+
+# CONTRACT item 9: this room does not modify start_new_adventure(), main(),
+# any existing room function, or any global variables
+
 # ===========================================================================
 # CONTROL FUNCTIONS
 # ===========================================================================
-
 def get_player_name(player_info_arg):
     """Prompts the player for their name and optionally assigns a nickname.
 
@@ -528,8 +748,6 @@ def start_new_adventure(player_info_arg):
             break
 
     return player_info_arg
-
-
 def main(player_info_main):
     """Main entry point: greets the player, runs the adventure, says goodbye.
 
@@ -554,8 +772,7 @@ def main(player_info_main):
     # Returning the dictionary lets the caller at the bottom of the script
     # capture the final state (e.g., for testing or post-game display).
     return player_info_main
-
-
+# CONTRACT item 1: accepts exactly one parameter named player_info_arg
 # ===========================================================================
 # ASCII ART FUNCTIONS
 # ===========================================================================
@@ -708,6 +925,39 @@ def print_new_dungeon():
     print(r"  |__|/________________|_________|/________________|_________|/________________|__|")
     print(r" /                                                        _ -                      \ ")
     print(r"/   -_- _ -                  _- _---                             -_-  -_-         \ ")
+    print()
+
+def print_ghost():
+    print()
+    print(r"                .-----. ")
+    print(r"              .' -   - '. ")
+    print(r"             /  .-. .-.  \ ")
+    print(r"             |  | | | |  | ")
+    print(r"              \ \o/ \o/ / ")
+    print(r"             _/    ^    \_ ")
+    print(r"            | \  '---'  / | ")
+    print(r"            / /`--. .--`\ \ ")
+    print(r"           / /'---` `---'\ \ ")
+    print(r"           '.__.       .__.' ")
+    print(r"               `|     |` ")
+    print(r"                |     \ ")
+    print(r"                \      '--. ")
+    print(r"                 '.        `\ ")
+    print(r"                   `'---.   | ")
+    print(r"                      ,__) / ")
+    print(r"                       `..' ")
+    print()
+
+def print_flowers():
+    print()
+    print(r"            .--. ")
+    print(r"          .'_\/_'. ")
+    print(r"          '. /\ .' ")
+    print(r"            '||' ")
+    print(r"             || /\  ")
+    print(r"          /\ ||//\) ")
+    print(r"         (/\\||/  ")
+    print(r"      ______\||/_______")
     print()
 
 
